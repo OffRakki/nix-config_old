@@ -57,9 +57,6 @@ in rec {
         # start kdeconnect
         { command = "dbus-launch ${kdeconnect}-indicator"; }
 
-        # link fish history
-        { command = "ln -s $HOME/Documents/fish_history $HOME/.local/share/fish/"; }
-
         # start swayfader
         { command = "${swayfader}"; }
       ];
@@ -123,7 +120,7 @@ in rec {
         "XF86AudioMute" = "exec pactl set-sink-mute @DEFAULT_SINK@ toggle";
         "Ctrl+m" = "exec pactl set-source-mute @DEFAULT_SOURCE@ toggle";
         "${modifier}+Ctrl+m" = "exec pavucontrol";
-        "${modifier}+Ctrl+Shift+m" = "exec pulseeffects";
+        "${modifier}+Ctrl+Shift+m" = "exec easyeffects";
         "${modifier}+q" = "split toggle";
         "${modifier}+minus" = "move scratchpad";
         "${modifier}+equal" = "scratchpad show";

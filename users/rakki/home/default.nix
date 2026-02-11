@@ -26,14 +26,14 @@
   home.file.bin.source = ./scripts;
   home.sessionPath = [ "${config.home.homeDirectory}/bin" ];
 
-  # Persistência de coisas sem options
+  # Persist directories without declarative options
   home.persistence = {
     "/data/home/rakki" = {
-      # Permitir que o root acesse
+      # Allow root to access (needed for some operations)
       allowOther = true;
-      # Pastas que você quer persistir
+      # Directories to persist
       directories = [
-        # Pastas básicas
+        # Basic directories
         "Documents"
         "Downloads"
         "Games"
@@ -42,46 +42,52 @@
         "Videos"
         ".scripts"
 
-        # Pastas da steam
+        # SSH keys and known_hosts (important!)
+        ".ssh"
+
+        # Steam directories
         #".steam"
         #".local/share/Steam"
 
-        # Pastas do lutris
+        # Lutris data
         ".config/lutris"
         ".local/share/lutris"
 
-        # Dados do multimc
+        # MultiMC data
         ".local/share/multimc"
 
-        # Dados do discord
+        # Discord data
         #".config/discord"
 
-        # Dados do spotify
+        # Spotify data
         ".config/spotify"
 
-        # Chaves do gpg
+        # GPG keys
         ".gnupg"
 
-        # Dados do kdeconnect
+        # KDE Connect data
         ".config/kdeconnect"
 
-        # Dados do osu
+        # osu! data
         ".local/share/osu"
 
-        # Dados do pass
+        # pass (password store) data
         ".local/share/password-store"
 
-        # Chrome
+        # Chrome data
         ".config/google-chrome"
 
-        # Nix-index cache
+        # nix-index cache
         ".cache/nix-index"
 
-       # TODO: coloque aqui pastas de coisas que vc quer persistir
+        # Fish shell history
+        ".local/share/fish"
       ];
 
-     # Persistir arquivos
-     #files = [];
+      # Persist individual files
+      files = [
+        ".bash_history"
+      ];
     };
   };
 
@@ -91,10 +97,10 @@
     QT_IM_MODULE = "cedilla";
   };
 
-  # Programas pro teu user que n tem um modulo do nix
+  # Programs without dedicated nix modules
   home.packages = with pkgs; [
-    # Programas de terminal
-    exa
+    # Terminal programs
+    eza # Replacement for exa (deprecated)
     ranger
     dragon-drop
     bpytop
@@ -113,10 +119,12 @@
     imv
     jq
     jp2a
-    xlibs.xhost
+    xorg.xhost # xlibs is deprecated, use xorg
     fzf
+    ripgrep
+    fd
 
-    # Programas de GUI
+    # GUI programs
     google-chrome
     discord
     spotify
@@ -129,21 +137,16 @@
     rofi
     flameshot
     pavucontrol
-    pulseeffects-legacy
+    easyeffects # Replacement for pulseeffects-legacy
     nur.repos.misterio.comma
     kdeconnect
 
-    # Fontes
-    # Fira Sans
+    # Fonts
     fira
-    # Fira Code
     fira-code
     fira-code-symbols
-    # Fira Code Nerd Font
-    (nerdfonts.override { fonts = [ "FiraCode" ]; })
-    # Siji
+    nerd-fonts.fira-code # Updated nerdfonts syntax
     siji
-    # Unifont
     unifont
   ];
   # Registrar fontes instaladas

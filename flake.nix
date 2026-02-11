@@ -9,7 +9,9 @@
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    impermanence.url = "github:RiscadoA/impermanence";
+
+    # Use the official impermanence repo
+    impermanence.url = "github:nix-community/impermanence";
   };
 
   outputs = { ... } @ inputs:

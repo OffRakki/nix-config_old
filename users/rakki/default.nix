@@ -1,9 +1,6 @@
 { pkgs, ... }:
 
 {
-  # Require /data to be mounted at boot
-  fileSystems."/data".neededForBoot = true;
-
   # User info
   users.users.rakki = {
     isNormalUser = true;

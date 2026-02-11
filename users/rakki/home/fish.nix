@@ -30,7 +30,8 @@
       df = "df -h";
       du = "du -hc --time";
       tree = "tree --du -h";
-      exa = "exa -lFs name --colour=always --color-scale --group-directories-first";
+      exa = "eza -lFs name --colour=always --color-scale --group-directories-first";
+      ls-tree = "eza --tree --level=2";
       rsync = "rsync -h --progress --recursive --append";
       fzf = "fzf --color=16";
       # grep
