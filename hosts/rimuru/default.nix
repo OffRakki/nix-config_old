@@ -17,16 +17,30 @@ fileSystems."/data".neededForBoot = true;
 
 nixpkgs.overlays = [ nur.overlay ];
 
-  # Persistir algumas pastas do sistema
-  # Pra os timers do systemd e logs funcionarem certo entre reboots
+  # Persist important system directories
+  # Required for systemd timers and logs to work correctly across reboots
   environment.persistence."/data" = {
+    hideMounts = true;
     directories = [
-      # Logs do sistema
+      # System logs
       "/var/log"
-      # Coisas do systemd (tempo dos timers, e tal)
+      # Systemd state (timers, etc.)
       "/var/lib/systemd"
-
-      # TODO: Coloque aqui qualquer pasta do sistema que vc quer persistir na /data
+      # NetworkManager connections (WiFi passwords, etc.)
+      "/var/lib/NetworkManager"
+      # Bluetooth pairings
+      "/var/lib/bluetooth"
+      # nixpkgs config
+      "/var/lib/nixos"
+    ];
+    files = [
+      # Machine ID - important for systemd and dbus
+      "/etc/machine-id"
+      # SSH host keys (important for server identity)
+      { file = "/etc/ssh/ssh_host_ed25519_key"; parentDirectory = { mode = "0755"; }; }
+      { file = "/etc/ssh/ssh_host_ed25519_key.pub"; parentDirectory = { mode = "0755"; }; }
+      { file = "/etc/ssh/ssh_host_rsa_key"; parentDirectory = { mode = "0755"; }; }
+      { file = "/etc/ssh/ssh_host_rsa_key.pub"; parentDirectory = { mode = "0755"; }; }
     ];
   };
 
@@ -50,23 +64,23 @@ nixpkgs.overlays = [ nur.overlay ];
   };
 
   nix = {
-    # Usar versão unstable do nix
-    package = pkgs.nixUnstable;
-    # Usar flakes e o comando novo
-    extraOptions = ''
-      experimental-features = nix-command flakes ca-references
-      warn-dirty = false
-    '';
-    # Usar nixpkgs setado na flake
+    # Use latest stable nix (nixUnstable is deprecated)
+    package = pkgs.nixVersions.latest;
+    # Use flakes and new commands via settings
+    settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      warn-dirty = false;
+      # Automatically optimise the store
+      auto-optimise-store = true;
+    };
+    # Use nixpkgs from the flake
     registry = {
       nixpkgs.flake = nixpkgs;
       nix-colors.flake = nix-colors;
     };
-    # Automaticamente otimizar a /nix
-    autoOptimiseStore = true;
-    # Automaticamente apagar pacotes que não tão em uso
-    # (Não apaga automático as gerações antigas do seu sistema,
-    # pra apagar elas vc usa sudo nix-collect-garbage -d)
+    # Automatically garbage collect unused packages
+    # (Does not delete old system generations,
+    # use sudo nix-collect-garbage -d for that)
     gc = {
       automatic = true;
       dates = "daily";
@@ -140,8 +154,8 @@ nixpkgs.overlays = [ nur.overlay ];
   };
 
   hardware = {
-    # Opengl
-    opengl.enable = true;
+    # Graphics (opengl is deprecated, use graphics instead)
+    graphics.enable = true;
     # OTD
     opentabletdriver.enable = true;
     # PulseAudio
